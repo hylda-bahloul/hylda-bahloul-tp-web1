@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pierre – Feuille – Ciseaux</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <h1>✊ ✋ ✌️ Pierre – Feuille – Ciseaux</h1>
+    <p>Le premier qui atteint 5 points gagne la partie !</p>
+  </header>
+
+  <main class="application">
+    <!-- Scores -->
+    <section class="scores" aria-label="Scores">
+      <div class="score">
+        <h2>Toi</h2>
+        <p id="score-joueur" class="chiffre">0</p>
+      </div>
+      <div class="score">
+        <h2>Ordinateur</h2>
+        <p id="score-ordinateur" class="chiffre">0</p>
+      </div>
+    </section>
+
+    <!-- Choix du joueur -->
+    <section aria-labelledby="titre-choix">
+      <h2 id="titre-choix">Fais ton choix</h2>
+      <div class="choix">
+        <button type="button" class="choix-bouton" data-choix="pierre">
+          <span class="emoji" aria-hidden="true">✊</span>
+          <span>Pierre</span>
+        </button>
+        <button type="button" class="choix-bouton" data-choix="feuille">
+          <span class="emoji" aria-hidden="true">✋</span>
+          <span>Feuille</span>
+        </button>
+        <button type="button" class="choix-bouton" data-choix="ciseaux">
+          <span class="emoji" aria-hidden="true">✌️</span>
+          <span>Ciseaux</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Résultat de la manche -->
+    <section class="resultat-bloc" aria-live="polite">
+      <p id="resultat" class="resultat">À toi de jouer !</p>
+      <p id="detail" class="detail"></p>
+    </section>
+
+    <button type="button" id="rejouer" class="bouton">Rejouer / Réinitialiser</button>
+
+    <!-- Historique -->
+    <section aria-labelledby="titre-historique">
+      <h2 id="titre-historique">Historique des manches</h2>
+      <ol id="historique" class="historique"></ol>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>TP Programmation Web – ESEN</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+/* ===== Variables ===== */
+:root {
+  --fond: #fdf8f1;
+  --texte: #2b2118;
+  --principal: #b5472a;
+  --principal-fonce: #8f351d;
+  --carte: #ffffff;
+  --bordure: #e8dccb;
+  --erreur: #b3261e;
+  --succes: #1b7a3d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+section {
+  scroll-margin-top: 70px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+/* ===== En-tête et navigation ===== */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--principal);
+}
+
+.entete-contenu {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0.7rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;             /* barre horizontale sur grand écran */
+}
+
+.menu a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.menu a:hover,
+.menu a:focus {
+  border-bottom-color: #ffffff;
+}
+
+/* Le bouton hamburger est caché sur grand écran */
+.bouton-menu {
+  display: none;
+  background: transparent;
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 1.5rem;
+  padding: 0.1rem 0.7rem;
+  cursor: pointer;
+}
+
+/* ===== Accueil ===== */
+.hero {
+  text-align: center;
+  padding: 4rem 1rem;
+  background: linear-gradient(135deg, #f6e3c8, #f1c9a5);
+  border-radius: 0 0 20px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin: 0 0 0.5rem;
+  color: var(--principal-fonce);
+}
+
+.bouton {
+  display: inline-block;
+  background: var(--principal);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.5rem;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.bouton:hover,
+.bouton:focus {
+  background: var(--principal-fonce);
+  transform: scale(1.04);
+}
+
+/* ===== Blocs de contenu ===== */
+.bloc {
+  padding: 2rem 0;
+}
+
+.bloc h2 {
+  color: var(--principal);
+  text-align: center;
+}
+
+/* ===== Carte des plats (Grid) ===== */
+.grille-plats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.plat {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.plat:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.plat img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.plat:hover img {
+  transform: scale(1.08);
+}
+
+.plat {
+  /* l'image qui grossit ne doit pas dépasser de la carte */
+  overflow: hidden;
+}
+
+.plat-texte {
+  padding: 0.8rem 1rem 1rem;
+}
+
+.plat-texte h3 {
+  margin: 0 0 0.3rem;
+}
+
+.plat-texte p {
+  margin: 0.2rem 0;
+}
+
+.prix {
+  color: var(--principal);
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* ===== Formulaire ===== */
+.formulaire {
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.champ label {
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+}
+
+.champ input {
+  padding: 0.6rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.champ input:focus {
+  outline: 2px solid var(--principal);
+}
+
+.champ .invalide {
+  border-color: var(--erreur);
+}
+
+.erreur {
+  color: var(--erreur);
+  font-size: 0.9rem;
+  min-height: 1.2rem;
+}
+
+.confirmation {
+  color: var(--succes);
+  font-weight: bold;
+}
+
+/* ===== Pied de page ===== */
+.pied {
+  background: #2b2118;
+  color: #f3e9dc;
+  padding: 2rem 1rem 1rem;
+  margin-top: 2rem;
+}
+
+.pied-contenu {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.pied h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+.pied p {
+  margin: 0.2rem 0;
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: #c9b9a4;
+}
+
+/* ===== Responsive : menu hamburger sur mobile ===== */
+@media (max-width: 768px) {
+  .bouton-menu {
+    display: block;
+  }
+
+  /* Le menu est caché par défaut sur mobile */
+  .menu {
+    display: none;
+    width: 100%;
+  }
+
+  /* La classe "ouvert" est ajoutée par JavaScript */
+  .menu.ouvert {
+    display: block;
+  }
+
+  .menu ul {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.8rem 0 0.3rem;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+}
+
+
+/* ===== Identité visuelle pastel : rose, bleu ciel, jaune beurre et doré ===== */
+:root {
+  --rose-pale: #ffe4ef; --rose: #f3a6c4; --rose-fonce: #bd648c;
+  --bleu-pale: #e3f3ff; --bleu: #9dcff0; --bleu-fonce: #477fa8;
+  --jaune: #fff1b8; --dore: #d5ad55; --blanc: #fffdfd;
+  --fond: #fff9fc; --carte: #ffffff; --texte: #344052; --texte-doux: #718096;
+  --principal: #bd648c; --bordure: #f2d7e3; --erreur: #bd3d55; --succes: #39836b;
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+body { background: linear-gradient(145deg, #fff8fb 0%, #f0f8ff 52%, #fff9e8 100%); color: var(--texte); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+header, .entete, .pied, footer { background: rgba(255,255,255,.94); border-color: #f0d8e4; }
+main { width: min(1100px, 94%); }
+h1, h2, h3 { color: #40536c; }
+h2 { border-bottom: 2px solid #f2d7e3; padding-bottom: .55rem; }
+a { color: #477fa8; }
+a:hover, a:focus { color: #bd648c; }
+button, .bouton, .bouton-menu, .inverser, .choix-bouton { border-radius: 14px; box-shadow: 0 5px 14px rgba(189,100,140,.12); }
+button, .bouton, .bouton-menu, .inverser { background: linear-gradient(120deg, #eaa2c0, #9dcff0); color: #344052; border: 1px solid rgba(255,255,255,.75); font-weight: 700; }
+button:hover, .bouton:hover, .bouton-menu:hover, .inverser:hover { filter: saturate(1.08) brightness(1.02); transform: translateY(-1px); }
+.carte, .application, .formulaire, .bloc, .resultat-bloc, .entete, .hero, .formulaire, .tache { border: 1px solid #f1dce6; border-radius: 20px; box-shadow: 0 12px 30px rgba(91,115,145,.09); }
+.carte, .application, .formulaire, .bloc, .resultat-bloc { background: rgba(255,255,255,.94); }
+input, textarea, select { border: 1px solid #d9e8f4; border-radius: 12px; background: #fbfdff; }
+input:focus, textarea:focus, select:focus { outline: 3px solid rgba(157,207,240,.42); border-color: #9dcff0; }
+.barre, .progression, .fond-barre { background: #e3f3ff; }
+.remplissage, .progression-remplie { background: linear-gradient(90deg, #f3a6c4, #9dcff0, #e8c96e); }
+.badge, .etiquette, .mots-cles span, .filtre.actif { display: inline-block; background: #fff1b8; color: #765f2c; border: 1px solid #f0dfa0; border-radius: 999px; padding: .25rem .75rem; }
+.avatar { background: linear-gradient(135deg, #f3a6c4, #9dcff0 70%, #fff1b8); color: #fff; box-shadow: 0 10px 25px rgba(157,145,185,.25); }
+.hero { background: linear-gradient(125deg, #ffe4ef, #e3f3ff 65%, #fff1b8); }
+.resultat.gagne { background: #e5f6ef; } .resultat.perdu { background: #ffe7ee; } .resultat.egalite { background: #fff4c9; }
+@media (max-width: 700px) { main { width: 100%; } }

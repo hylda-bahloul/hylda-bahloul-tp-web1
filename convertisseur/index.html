@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertisseur d'unités</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <h1>🔄 Convertisseur d'unités</h1>
+  </header>
+
+  <main class="application">
+    <form id="formulaire" novalidate>
+      <div class="champ">
+        <label for="categorie">Catégorie</label>
+        <select id="categorie">
+          <option value="longueur">Longueur</option>
+          <option value="masse">Masse</option>
+          <option value="temperature">Température</option>
+        </select>
+      </div>
+
+      <div class="champ">
+        <label for="valeur">Valeur à convertir</label>
+        <input type="text" id="valeur" inputmode="decimal" placeholder="Ex : 12,5" autocomplete="off">
+      </div>
+
+      <div class="ligne-unites">
+        <div class="champ">
+          <label for="unite-depart">De</label>
+          <select id="unite-depart"></select>
+        </div>
+
+        <button type="button" id="inverser" class="inverser" aria-label="Inverser les deux unités">⇄</button>
+
+        <div class="champ">
+          <label for="unite-arrivee">Vers</label>
+          <select id="unite-arrivee"></select>
+        </div>
+      </div>
+    </form>
+
+    <p id="erreur" class="erreur" role="alert"></p>
+
+    <section class="resultat-bloc" aria-labelledby="titre-resultat">
+      <h2 id="titre-resultat">Résultat</h2>
+      <p id="resultat" class="resultat" aria-live="polite">Saisis une valeur pour commencer.</p>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>TP Programmation Web – ESEN</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

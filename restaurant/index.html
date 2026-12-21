@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Jasmin – Restaurant tunisien</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-contenu">
+      <a class="logo" href="#accueil">🌿 Le Jasmin</a>
+
+      <!-- Bouton hamburger : visible uniquement sur mobile -->
+      <button id="bouton-menu" class="bouton-menu" type="button"
+              aria-expanded="false" aria-controls="menu-principal"
+              aria-label="Ouvrir le menu">☰</button>
+
+      <nav id="menu-principal" class="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#carte">La carte</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#reservation">Réservation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Accueil -->
+    <section id="accueil" class="hero">
+      <h1>Le Jasmin</h1>
+      <p>Cuisine tunisienne traditionnelle, préparée chaque jour avec des produits frais.</p>
+      <a class="bouton" href="#reservation">Réserver une table</a>
+    </section>
+
+    <!-- Carte des plats -->
+    <section id="carte" class="bloc">
+      <h2>La carte</h2>
+      <div class="grille-plats">
+        <article class="plat">
+          <img src="images/couscous.svg" alt="Assiette de couscous traditionnel">
+          <div class="plat-texte">
+            <h3>Couscous aux légumes</h3>
+            <p>Semoule fine, légumes de saison et sauce relevée.</p>
+            <p class="prix">18 DT</p>
+          </div>
+        </article>
+        <article class="plat">
+          <img src="images/brik.svg" alt="Brik croustillant à l'œuf">
+          <div class="plat-texte">
+            <h3>Brik à l'œuf</h3>
+            <p>Feuille croustillante, œuf, thon et persil.</p>
+            <p class="prix">6 DT</p>
+          </div>
+        </article>
+        <article class="plat">
+          <img src="images/salade.svg" alt="Salade méchouia colorée">
+          <div class="plat-texte">
+            <h3>Salade méchouia</h3>
+            <p>Poivrons et tomates grillés, huile d'olive et épices.</p>
+            <p class="prix">9 DT</p>
+          </div>
+        </article>
+        <article class="plat">
+          <img src="images/dessert.svg" alt="Part de gâteau au miel">
+          <div class="plat-texte">
+            <h3>Dessert au miel</h3>
+            <p>Pâtisserie maison, miel et amandes.</p>
+            <p class="prix">7 DT</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- À propos -->
+    <section id="apropos" class="bloc">
+      <h2>À propos</h2>
+      <p>
+        Le Jasmin est un restaurant imaginaire créé pour ce TP. Notre cuisine met à l'honneur
+        les recettes de famille, dans une ambiance chaleureuse. Venez partager un repas en
+        famille ou entre amis.
+      </p>
+    </section>
+
+    <!-- Réservation -->
+    <section id="reservation" class="bloc">
+      <h2>Réserver une table</h2>
+      <form id="formulaire-reservation" class="formulaire" novalidate>
+        <div class="champ">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" autocomplete="name">
+          <span class="erreur" id="erreur-nom" role="alert"></span>
+        </div>
+        <div class="champ">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date">
+          <span class="erreur" id="erreur-date" role="alert"></span>
+        </div>
+        <div class="champ">
+          <label for="personnes">Nombre de personnes</label>
+          <input type="number" id="personnes" name="personnes" min="1" max="20" value="2">
+          <span class="erreur" id="erreur-personnes" role="alert"></span>
+        </div>
+        <button type="submit" class="bouton">Réserver</button>
+        <p id="confirmation" class="confirmation" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="pied-contenu">
+      <section>
+        <h2>Horaires</h2>
+        <p>Lundi – Vendredi : 12h00 – 23h00</p>
+        <p>Samedi – Dimanche : 11h00 – 00h00</p>
+      </section>
+      <section>
+        <h2>Coordonnées</h2>
+        <p>12 rue du Jasmin, Tunis</p>
+        <p>Tél : 00 000 000</p>
+        <p>contact@lejasmin.example</p>
+      </section>
+    </div>
+    <p class="copyright">© 2026 Le Jasmin – Projet pédagogique ESEN</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

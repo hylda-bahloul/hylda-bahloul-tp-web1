@@ -1,0 +1,229 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #eef1f8;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.entete {
+  background: #7c3aed;
+  color: #ffffff;
+  text-align: center;
+  padding: 1.2rem 1rem;
+}
+
+.entete h1 {
+  margin: 0 0 0.3rem;
+  font-size: 1.6rem;
+}
+
+.entete p {
+  margin: 0;
+}
+
+.application {
+  max-width: 560px;
+  margin: 1.5rem auto;
+  padding: 1.4rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+/* ===== Scores ===== */
+.scores {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+.score {
+  flex: 1;
+  background: #f3edff;
+  border-radius: 10px;
+  padding: 0.5rem;
+}
+
+.score h2 {
+  margin: 0;
+  color: #7c3aed;
+}
+
+.chiffre {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+/* ===== Boutons de choix ===== */
+.choix {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.choix-bouton {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.8rem 0.4rem;
+  border: 2px solid #d9c9fb;
+  border-radius: 12px;
+  background: #ffffff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.choix-bouton:hover:not(:disabled),
+.choix-bouton:focus:not(:disabled) {
+  transform: translateY(-4px);
+  background: #f3edff;
+  border-color: #7c3aed;
+}
+
+.choix-bouton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.emoji {
+  font-size: 2.6rem;
+}
+
+/* ===== Résultat ===== */
+.resultat-bloc {
+  margin: 1rem 0;
+  padding: 0.6rem;
+  border-radius: 10px;
+  background: #f8f8fb;
+}
+
+.resultat {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.resultat.gagne {
+  color: #1b7a3d;
+}
+
+.resultat.perdu {
+  color: #b3261e;
+}
+
+.resultat.egalite {
+  color: #8a6d00;
+}
+
+.detail {
+  margin: 0.2rem 0 0;
+  min-height: 1.5rem;
+}
+
+/* Petite animation quand le résultat change */
+.resultat.anime {
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.bouton {
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.4rem;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.bouton:hover {
+  background: #6226c9;
+}
+
+/* ===== Historique ===== */
+.historique {
+  text-align: left;
+  padding-left: 1.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.pied {
+  text-align: center;
+  color: #6b7280;
+  padding: 1rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .application {
+    margin: 0.8rem;
+    padding: 1rem;
+  }
+
+  .entete h1 {
+    font-size: 1.3rem;
+  }
+
+  .emoji {
+    font-size: 2rem;
+  }
+}
+
+
+/* ===== Identité visuelle pastel : rose, bleu ciel, jaune beurre et doré ===== */
+:root {
+  --rose-pale: #ffe4ef; --rose: #f3a6c4; --rose-fonce: #bd648c;
+  --bleu-pale: #e3f3ff; --bleu: #9dcff0; --bleu-fonce: #477fa8;
+  --jaune: #fff1b8; --dore: #d5ad55; --blanc: #fffdfd;
+  --fond: #fff9fc; --carte: #ffffff; --texte: #344052; --texte-doux: #718096;
+  --principal: #bd648c; --bordure: #f2d7e3; --erreur: #bd3d55; --succes: #39836b;
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+body { background: linear-gradient(145deg, #fff8fb 0%, #f0f8ff 52%, #fff9e8 100%); color: var(--texte); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+header, .entete, .pied, footer { background: rgba(255,255,255,.94); border-color: #f0d8e4; }
+main { width: min(1100px, 94%); }
+h1, h2, h3 { color: #40536c; }
+h2 { border-bottom: 2px solid #f2d7e3; padding-bottom: .55rem; }
+a { color: #477fa8; }
+a:hover, a:focus { color: #bd648c; }
+button, .bouton, .bouton-menu, .inverser, .choix-bouton { border-radius: 14px; box-shadow: 0 5px 14px rgba(189,100,140,.12); }
+button, .bouton, .bouton-menu, .inverser { background: linear-gradient(120deg, #eaa2c0, #9dcff0); color: #344052; border: 1px solid rgba(255,255,255,.75); font-weight: 700; }
+button:hover, .bouton:hover, .bouton-menu:hover, .inverser:hover { filter: saturate(1.08) brightness(1.02); transform: translateY(-1px); }
+.carte, .application, .formulaire, .bloc, .resultat-bloc, .entete, .hero, .formulaire, .tache { border: 1px solid #f1dce6; border-radius: 20px; box-shadow: 0 12px 30px rgba(91,115,145,.09); }
+.carte, .application, .formulaire, .bloc, .resultat-bloc { background: rgba(255,255,255,.94); }
+input, textarea, select { border: 1px solid #d9e8f4; border-radius: 12px; background: #fbfdff; }
+input:focus, textarea:focus, select:focus { outline: 3px solid rgba(157,207,240,.42); border-color: #9dcff0; }
+.barre, .progression, .fond-barre { background: #e3f3ff; }
+.remplissage, .progression-remplie { background: linear-gradient(90deg, #f3a6c4, #9dcff0, #e8c96e); }
+.badge, .etiquette, .mots-cles span, .filtre.actif { display: inline-block; background: #fff1b8; color: #765f2c; border: 1px solid #f0dfa0; border-radius: 999px; padding: .25rem .75rem; }
+.avatar { background: linear-gradient(135deg, #f3a6c4, #9dcff0 70%, #fff1b8); color: #fff; box-shadow: 0 10px 25px rgba(157,145,185,.25); }
+.hero { background: linear-gradient(125deg, #ffe4ef, #e3f3ff 65%, #fff1b8); }
+.resultat.gagne { background: #e5f6ef; } .resultat.perdu { background: #ffe7ee; } .resultat.egalite { background: #fff4c9; }
+@media (max-width: 700px) { main { width: 100%; } }
